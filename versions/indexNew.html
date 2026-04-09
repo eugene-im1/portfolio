@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F7F4EE;
+    --warm-white: #FDFBF7;
+    --charcoal: #1C1A17;
+    --warm-gray: #8A8379;
+    --mid-gray: #C4BFB6;
+    --accent: #B85C38;
+    --accent-soft: #E8D5CC;
+    --gold: #C9A84C;
+    --border: #E2DDD6;
+    --serif: 'DM Serif Display', serif;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Instrument Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; background: var(--cream); }
+  body {
+    font-family: var(--sans);
+    color: var(--charcoal);
+    background: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    background: rgba(247, 244, 238, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  .nav-logo {
+    font-family: var(--mono); font-size: 13px; font-weight: 400;
+    color: var(--warm-gray); letter-spacing: 0.08em;
+  }
+  .nav-logo span { color: var(--accent); font-weight: 500; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+  .nav-links a {
+    font-family: var(--mono); font-size: 12px; font-weight: 400;
+    color: var(--warm-gray); text-decoration: none;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--charcoal); }
+  .nav-cta {
+    font-family: var(--mono); font-size: 11px;
+    background: var(--charcoal); color: var(--cream);
+    padding: 8px 18px; border: none; cursor: pointer;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    transition: all 0.2s; text-decoration: none;
+    display: inline-block;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* ── HEADER ── */
+  header {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    padding-top: 64px;
+  }
+  .header-left {
+    padding: 6rem 4rem 4rem 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .header-tag {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .header-tag::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+  .header-name {
+    font-family: var(--serif); font-size: clamp(48px, 5.5vw, 82px);
+    line-height: 1.05; font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+  }
+  .header-name em { font-style: italic; color: var(--accent); }
+  .header-desc {
+    font-size: 15px; line-height: 1.8;
+    color: var(--warm-gray);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .header-actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--charcoal); color: var(--cream);
+    padding: 12px 28px; font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid var(--charcoal);
+    transition: all 0.25s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-outline {
+    background: transparent; color: var(--charcoal);
+    padding: 12px 28px; font-family: var(--mono);
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid var(--border);
+    transition: all 0.25s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--charcoal); }
+  .header-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num { font-family: var(--serif); font-size: 32px; color: var(--charcoal); }
+  .stat-label {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--warm-gray); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  /* ── HEADER RIGHT ── */
+  .header-right {
+    background: var(--warm-white);
+    padding: 4rem 2.5rem;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2rem;
+  }
+  .photo-upload-area {
+    width: 220px; height: 260px;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .photo-upload-area:hover { border-color: var(--warm-gray); }
+  .photo-upload-area img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: none;
+    position: absolute; inset: 0;
+  }
+  .photo-placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 12px;
+    text-align: center;
+  }
+  .photo-icon {
+    width: 48px; height: 48px;
+    border: 1px solid var(--mid-gray);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .photo-label {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--warm-gray); letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  #photo-input { display: none; }
+
+  .quick-links {
+    display: flex; flex-direction: column; gap: 0;
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .quick-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--warm-gray); text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.15s; letter-spacing: 0.05em;
+  }
+  .quick-link:last-child { border-bottom: none; }
+  .quick-link:hover { background: var(--accent-soft); color: var(--charcoal); }
+  .quick-link-arrow { font-size: 14px; opacity: 0.5; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 4rem; }
+  .section-label {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 60px; }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .about-text h2 {
+    font-family: var(--serif); font-size: 42px;
+    line-height: 1.15; margin-bottom: 1.5rem;
+  }
+  .about-text p {
+    font-size: 15px; line-height: 1.8;
+    color: var(--warm-gray); margin-bottom: 1rem;
+  }
+  .about-text p strong { color: var(--charcoal); font-weight: 500; }
+  .interest-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .tag {
+    font-family: var(--mono); font-size: 10px;
+    padding: 6px 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid var(--border); color: var(--warm-gray);
+    transition: all 0.15s; cursor: default;
+  }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+  .tag.accent { background: var(--accent-soft); border-color: var(--accent-soft); color: var(--accent); }
+
+  .skills-block { border-top: 1px solid var(--border); padding-top: 2rem; }
+  .skills-block h3 {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--warm-gray); letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .skill-bars { display: flex; flex-direction: column; gap: 10px; }
+  .skill-row { display: flex; align-items: center; gap: 12px; }
+  .skill-name {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--charcoal); width: 80px; flex-shrink: 0;
+  }
+  .skill-bar-bg {
+    flex: 1; height: 4px;
+    background: var(--border);
+    position: relative; overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; background: var(--charcoal);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .skill-bar-fill.animated { transform: scaleX(1); }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; border: 1px solid var(--border);
+  }
+  .project-card {
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: background 0.2s;
+  }
+  .project-card:nth-child(3n) { border-right: none; }
+  .project-card:hover { background: var(--warm-white); }
+  .project-num {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--mid-gray); letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+  }
+  .project-title {
+    font-family: var(--serif); font-size: 22px;
+    line-height: 1.2; margin-bottom: 0.75rem;
+    color: var(--charcoal);
+  }
+  .project-desc {
+    font-size: 13px; line-height: 1.7;
+    color: var(--warm-gray); margin-bottom: 1.5rem;
+  }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-tag {
+    font-family: var(--mono); font-size: 9px;
+    padding: 3px 8px; letter-spacing: 0.1em;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    color: var(--warm-gray); text-transform: uppercase;
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 10px;
+    color: var(--accent); text-decoration: none;
+    letter-spacing: 0.08em; margin-top: 1rem;
+  }
+  .project-link:hover { text-decoration: underline; }
+
+  /* ── INTERESTS ── */
+  .interests-section { background: var(--charcoal); color: var(--cream); padding: 5rem 4rem; }
+  .interests-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; margin-top: 3rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .interest-block {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .interest-block:last-child { border-right: none; }
+  .interest-icon {
+    font-family: var(--mono); font-size: 28px;
+    margin-bottom: 1rem;
+    color: var(--gold);
+  }
+  .interest-title {
+    font-family: var(--serif); font-size: 22px;
+    margin-bottom: 0.75rem; color: var(--cream);
+  }
+  .interest-desc {
+    font-size: 13px; line-height: 1.75;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .interest-block .tag {
+    border-color: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.4); margin-top: 1rem;
+    display: inline-block;
+  }
+  .interest-block .tag + .tag { margin-left: 6px; }
+
+  /* ── WRITING ── */
+  .writing-section { background: var(--warm-white); }
+  .writing-row {
+    display: grid; grid-template-columns: 280px 1fr;
+    gap: 0; border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  .writing-row + .writing-row { margin-top: 1.5rem; }
+  .writing-meta {
+    padding: 2rem; border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 0.5rem;
+    min-height: 200px;
+  }
+  .writing-source {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .writing-platform {
+    font-family: var(--serif); font-size: 26px;
+    color: var(--charcoal);
+  }
+  .writing-sub { font-size: 12px; color: var(--warm-gray); line-height: 1.6; }
+  .writing-list { padding: 0; }
+  .writing-item {
+    padding: 1.5rem 2rem; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; cursor: pointer; transition: background 0.15s;
+  }
+  .writing-item:last-child { border-bottom: none; }
+  .writing-item:hover { background: var(--cream); }
+  .writing-title { font-size: 14px; font-weight: 500; color: var(--charcoal); }
+  .writing-type {
+    font-family: var(--mono); font-size: 9px;
+    padding: 3px 8px; letter-spacing: 0.1em;
+    background: var(--accent-soft); color: var(--accent);
+    text-transform: uppercase; flex-shrink: 0;
+  }
+  .writing-arrow { color: var(--mid-gray); font-size: 14px; }
+
+  /* ── CONNECT ── */
+  .connect-section {
+    padding: 5rem 4rem;
+    display: grid; grid-template-columns: 1fr 360px;
+    gap: 4rem; align-items: center;
+    border-top: 1px solid var(--border);
+  }
+  .connect-left h2 {
+    font-family: var(--serif); font-size: 52px;
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+  .connect-left h2 em { color: var(--accent); font-style: italic; }
+  .connect-left p { font-size: 15px; color: var(--warm-gray); line-height: 1.7; max-width: 420px; }
+  .connect-links { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
+  .connect-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.15s;
+  }
+  .connect-link:last-child { border-bottom: none; }
+  .connect-link:hover { background: var(--accent-soft); }
+  .connect-link-left { display: flex; flex-direction: column; gap: 2px; }
+  .connect-link-name {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--charcoal); letter-spacing: 0.05em; font-weight: 500;
+  }
+  .connect-link-sub { font-size: 11px; color: var(--warm-gray); }
+  .connect-link-icon { font-size: 16px; color: var(--mid-gray); transition: color 0.15s; }
+  .connect-link:hover .connect-link-icon { color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 3rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: var(--mono); font-size: 12px;
+    color: rgba(255, 255, 255, 0.35); letter-spacing: 0.1em;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-nav { display: flex; gap: 2rem; }
+  .footer-nav a {
+    font-family: var(--mono); font-size: 10px;
+    color: rgba(255, 255, 255, 0.3); text-decoration: none;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .footer-nav a:hover { color: rgba(255, 255, 255, 0.7); }
+  .footer-copy {
+    font-family: var(--mono); font-size: 10px;
+    color: rgba(255, 255, 255, 0.2); letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    header { grid-template-columns: 1fr; }
+    .header-left { padding: 4rem 2rem 3rem; border-right: none; border-bottom: 1px solid var(--border); }
+    .header-right { padding: 3rem 2rem; }
+    section { padding: 4rem 2rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card { border-right: none; }
+    .interests-grid { grid-template-columns: 1fr; }
+    .interest-block { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .writing-row { grid-template-columns: 1fr; }
+    .writing-meta { border-right: none; border-bottom: 1px solid var(--border); }
+    .connect-section { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-nav { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>YN</span> · portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#interests">Research</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#connect">Connect</a></li>
+  </ul>
+  <a href="#" class="nav-cta" id="cv-nav">Download CV</a>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <div class="header-tag">Software Engineer — Ottawa, CA</div>
+    <h1 class="header-name">
+      Building things<br>at the <em>edge</em><br>of code & thought.
+    </h1>
+    <p class="header-desc">
+      Developer specialising in mobile & web applications. Currently studying machine learning & deep learning. Fascinated by neural architectures, cinema, and the systems that shape how we perceive the world.
+    </p>
+    <div class="header-actions">
+      <a href="#projects" class="btn-primary">View Work</a>
+      <a href="#connect" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="header-stats">
+      <div class="stat-item">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Years at Carleton</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">8+</span>
+        <span class="stat-label">Languages</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Disciplines</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <div class="photo-upload-area" id="photo-area" onclick="document.getElementById('photo-input').click()" title="Click to upload your photo">
+      <img id="preview-img" src="" alt="Profile photo">
+      <div class="photo-placeholder" id="photo-placeholder">
+        <div class="photo-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="11" cy="8" r="3.5" stroke="#8A8379" stroke-width="1"/>
+            <path d="M3 19c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="#8A8379" stroke-width="1" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="photo-label">Upload Photo</span>
+      </div>
+    </div>
+    <input type="file" id="photo-input" accept="image/*">
+
+    <div class="quick-links">
+      <a href="https://github.com/YOUR_USERNAME" target="_blank" class="quick-link">
+        <span>GitHub</span>
+        <span class="quick-link-arrow">↗</span>
+      </a>
+      <a href="https://linkedin.com/in/YOUR_USERNAME" target="_blank" class="quick-link">
+        <span>LinkedIn</span>
+        <span class="quick-link-arrow">↗</span>
+      </a>
+      <a href="https://medium.com/@YOUR_USERNAME" target="_blank" class="quick-link">
+        <span>Medium — Film Writing</span>
+        <span class="quick-link-arrow">↗</span>
+      </a>
+      <a href="https://notion.so/YOUR_WORKSPACE" target="_blank" class="quick-link">
+        <span>Notion — Research DBs</span>
+        <span class="quick-link-arrow">↗</span>
+      </a>
+      <a href="./cv.pdf" download class="quick-link" id="cv-link">
+        <span>Curriculum Vitae</span>
+        <span class="quick-link-arrow">↓</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--warm-white);">
+  <div class="section-label">About</div>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <h2>Software Engineer<br>&amp; <em style="font-style:italic; font-family:var(--serif)">Curious Mind</em></h2>
+      <p>Studied <strong>Software Engineering at Carleton University</strong> for four years. I build for the web and mobile, and I think carefully about how systems behave — from the architecture of an application to the architecture of thought itself.</p>
+      <p>Currently deepening into <strong>machine learning and deep learning</strong>, with a particular curiosity for how neural networks mirror — or diverge from — biological cognition. That thread pulls me into neuroscience as naturally as it pulls me into code.</p>
+      <p>Cinema is another lens I work through. I write on film — its grammar, its philosophy — on Medium. I maintain research databases in Notion covering cinema, culture, and neurology.</p>
+      <div class="interest-tags">
+        <span class="tag accent">Mobile Dev</span>
+        <span class="tag accent">Web Apps</span>
+        <span class="tag">ML / DL</span>
+        <span class="tag">Neural Networks</span>
+        <span class="tag">Cinema</span>
+        <span class="tag">Neuroscience</span>
+        <span class="tag">Carleton Univ.</span>
+      </div>
+    </div>
+    <div>
+      <div class="skills-block">
+        <h3>Languages &amp; Tools</h3>
+        <div class="skill-bars" id="skill-bars">
+          <div class="skill-row">
+            <span class="skill-name">Python</span>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.92"></div></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">JavaScript</span>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.88"></div></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">HTML / CSS</span>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.95"></div></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">C#</span>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.78"></div></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">C++</span>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.72"></div></div>
+          </div>
+          <div class="skill-row">
+            <span class="skill-name">SQL</span>
+            <div class="skill-bar-bg"><div class="skill-bar-fill" data-width="0.80"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="skills-block" style="margin-top: 2rem;">
+        <h3>Currently Studying</h3>
+        <div class="interest-tags">
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Deep Learning</span>
+          <span class="tag">Neural Architecture</span>
+          <span class="tag">Transformers</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: var(--cream); padding-top: 5rem; padding-bottom: 0;">
+  <div style="padding: 0 0 2.5rem;">
+    <div class="section-label">Selected Projects</div>
+  </div>
+  <div class="projects-grid fade-in">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">National Gallery of Canada</div>
+      <p class="project-desc">Digital application developed for Canada's preeminent art institution. Bridging cultural heritage with accessible, thoughtful software built to serve millions of visitors.</p>
+      <div class="project-tech">
+        <span class="tech-tag">Web</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">C#</span>
+      </div>
+      <a href="#" class="project-link">View Project ↗</a>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">Node Magazine</div>
+      <p class="project-desc">An online tech magazine built for publishing long-form essays and cultural criticism at the intersection of technology, society, and ideas. Currently in development.</p>
+      <div class="project-tech">
+        <span class="tech-tag">Web App</span>
+        <span class="tech-tag">HTML/CSS</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">SQL</span>
+      </div>
+      <a href="#" class="project-link">In Progress ↗</a>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-title">ML Research</div>
+      <p class="project-desc">Ongoing deep learning experiments exploring neural architectures — with particular interest in how artificial models mirror or diverge from biological neural systems.</p>
+      <div class="project-tech">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">TensorFlow</span>
+        <span class="tech-tag">Research</span>
+      </div>
+      <a href="https://notion.so/YOUR_WORKSPACE" target="_blank" class="project-link">View on Notion ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTS / RESEARCH -->
+<section class="interests-section" id="interests">
+  <div class="section-label" style="color: rgba(255,255,255,0.3);">Areas of Curiosity</div>
+  <div class="interests-grid fade-in">
+    <div class="interest-block">
+      <div class="interest-icon">◈</div>
+      <div class="interest-title">Mobile &amp; Web</div>
+      <p class="interest-desc">Building applications that work beautifully — responsive, intuitive, and considered. From system architecture to the last pixel of interface.</p>
+      <span class="tag">React Native</span>
+      <span class="tag">Web APIs</span>
+    </div>
+    <div class="interest-block">
+      <div class="interest-icon">◎</div>
+      <div class="interest-title">Neural Systems</div>
+      <p class="interest-desc">How do networks learn? How does the brain? The parallels between deep learning and neuroscience are endlessly generative — and the divergences are just as interesting.</p>
+      <span class="tag">Deep Learning</span>
+      <span class="tag">Neuroscience</span>
+    </div>
+    <div class="interest-block">
+      <div class="interest-icon">◻</div>
+      <div class="interest-title">Cinema</div>
+      <p class="interest-desc">Film as a way of thinking. I write on cinema — its philosophy, its grammar, its relationship to consciousness and the cultural frameworks we inhabit.</p>
+      <span class="tag">Film Theory</span>
+      <span class="tag">Criticism</span>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING & RESEARCH -->
+<section class="writing-section" id="writing" style="padding: 5rem 4rem;">
+  <div class="section-label">Writing &amp; Research</div>
+
+  <div class="writing-row fade-in">
+    <div class="writing-meta">
+      <span class="writing-source">Platform</span>
+      <span class="writing-platform">Medium</span>
+      <p class="writing-sub">Long-form film writing, cinema criticism, and cultural essays. Published independently.</p>
+      <a href="https://medium.com/@YOUR_USERNAME" target="_blank" class="project-link" style="margin-top: auto;">Read on Medium ↗</a>
+    </div>
+    <div class="writing-list">
+      <div class="writing-item">
+        <span class="writing-title">On the grammar of the cut — montage as cognition</span>
+        <span class="writing-type">Cinema</span>
+      </div>
+      <div class="writing-item">
+        <span class="writing-title">What Tarkovsky understood about time</span>
+        <span class="writing-type">Film Theory</span>
+      </div>
+      <div class="writing-item">
+        <span class="writing-title">The image as argument: visual rhetoric in documentary</span>
+        <span class="writing-type">Essay</span>
+      </div>
+      <div class="writing-item" onclick="window.open('https://medium.com/@YOUR_USERNAME','_blank')" style="cursor:pointer;">
+        <span class="writing-title">See all writing</span>
+        <span class="writing-arrow">↗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="writing-row fade-in">
+    <div class="writing-meta">
+      <span class="writing-source">Platform</span>
+      <span class="writing-platform">Notion</span>
+      <p class="writing-sub">Research databases on cinema, culture, and neurology — ongoing, structured, open-ended.</p>
+      <a href="https://notion.so/YOUR_WORKSPACE" target="_blank" class="project-link" style="margin-top: auto;">Explore Databases ↗</a>
+    </div>
+    <div class="writing-list">
+      <div class="writing-item">
+        <span class="writing-title">Cinema Research Database</span>
+        <span class="writing-type">Database</span>
+      </div>
+      <div class="writing-item">
+        <span class="writing-title">Culture &amp; Critical Theory</span>
+        <span class="writing-type">Database</span>
+      </div>
+      <div class="writing-item">
+        <span class="writing-title">Neurology &amp; Cognitive Architecture</span>
+        <span class="writing-type">Database</span>
+      </div>
+      <div class="writing-item" onclick="window.open('https://notion.so/YOUR_WORKSPACE','_blank')" style="cursor:pointer;">
+        <span class="writing-title">Open Notion workspace</span>
+        <span class="writing-arrow">↗</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECT -->
+<section class="connect-section" id="connect">
+  <div class="connect-left fade-in">
+    <div class="section-label">Connect</div>
+    <h2>Let's build<br>something <em>worth</em><br>making.</h2>
+    <p>Whether it's a project, a collaboration, or a conversation about film and neural networks — reach out.</p>
+  </div>
+  <div class="connect-links fade-in">
+    <a href="https://github.com/YOUR_USERNAME" target="_blank" class="connect-link">
+      <div class="connect-link-left">
+        <span class="connect-link-name">GitHub</span>
+        <span class="connect-link-sub">Code &amp; repositories</span>
+      </div>
+      <span class="connect-link-icon">↗</span>
+    </a>
+    <a href="https://linkedin.com/in/YOUR_USERNAME" target="_blank" class="connect-link">
+      <div class="connect-link-left">
+        <span class="connect-link-name">LinkedIn</span>
+        <span class="connect-link-sub">Professional profile</span>
+      </div>
+      <span class="connect-link-icon">↗</span>
+    </a>
+    <a href="https://medium.com/@YOUR_USERNAME" target="_blank" class="connect-link">
+      <div class="connect-link-left">
+        <span class="connect-link-name">Medium</span>
+        <span class="connect-link-sub">Cinema &amp; film writing</span>
+      </div>
+      <span class="connect-link-icon">↗</span>
+    </a>
+    <a href="https://notion.so/YOUR_WORKSPACE" target="_blank" class="connect-link">
+      <div class="connect-link-left">
+        <span class="connect-link-name">Notion</span>
+        <span class="connect-link-sub">Research databases</span>
+      </div>
+      <span class="connect-link-icon">↗</span>
+    </a>
+    <a href="./cv.pdf" download class="connect-link">
+      <div class="connect-link-left">
+        <span class="connect-link-name">Curriculum Vitae</span>
+        <span class="connect-link-sub">Download PDF</span>
+      </div>
+      <span class="connect-link-icon">↓</span>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><span>YN</span> · portfolio — built with intent</div>
+  <nav class="footer-nav">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#interests">Research</a>
+    <a href="#writing">Writing</a>
+    <a href="#connect">Connect</a>
+  </nav>
+  <div class="footer-copy">© 2025</div>
+</footer>
+
+<script>
+  /* ── Photo Upload ── */
+  const photoInput = document.getElementById('photo-input');
+  const previewImg = document.getElementById('preview-img');
+  const placeholder = document.getElementById('photo-placeholder');
+
+  photoInput.addEventListener('change', function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      previewImg.src = ev.target.result;
+      previewImg.style.display = 'block';
+      placeholder.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  });
+
+  /* ── Scroll Fade-In ── */
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
+
+  /* ── Skill Bar Animation ── */
+  const skillBars = document.querySelectorAll('.skill-bar-fill');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        skillBars.forEach(bar => {
+          const w = bar.getAttribute('data-width');
+          bar.style.width = (parseFloat(w) * 100) + '%';
+          bar.classList.add('animated');
+        });
+        skillObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const skillSection = document.getElementById('skill-bars');
+  if (skillSection) skillObserver.observe(skillSection);
+
+  /* ── Smooth Scroll ── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ── Nav scroll effect ── */
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 40) {
+      nav.style.borderBottomColor = 'var(--mid-gray)';
+    } else {
+      nav.style.borderBottomColor = 'var(--border)';
+    }
+  });
+</script>
+</body>
+</html>

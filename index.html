@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eugene Imafidon — Developer & Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F2EDE4;
+    --ink: #0D0D0D;
+    --rust: #C94C1E;
+    --slate: #4A5568;
+    --muted: #9B9B8E;
+    --line: rgba(13,13,13,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--rust);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
+    mix-blend-mode: multiply;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s;
+  }
+  body:hover .cursor-ring { opacity: 1; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 3rem;
+    mix-blend-mode: multiply;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.55;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 7rem 3rem 4rem;
+    border-right: 1px solid var(--line);
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+  }
+  .hero-name em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rust);
+  }
+  .hero-desc {
+    margin-top: 2.5rem;
+    font-size: 0.8rem;
+    line-height: 1.8;
+    color: var(--slate);
+    max-width: 400px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.65s forwards;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-primary:hover { background: var(--rust); border-color: var(--rust); }
+  .btn-ghost {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .btn-ghost:hover { opacity: 1; }
+  .btn-ghost::after { content: '↗'; }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .hero-graphic {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-circle-container {
+    position: relative;
+    width: 340px;
+    height: 340px;
+  }
+  .orbit {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+    animation: spin 20s linear infinite;
+  }
+  .orbit:nth-child(2) { inset: -40px; animation-duration: 30s; animation-direction: reverse; }
+  .orbit:nth-child(3) { inset: -80px; animation-duration: 50s; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .orbit-dot {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: var(--rust);
+    border-radius: 50%;
+    top: -3px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .hero-initials {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 7rem;
+    color: rgba(255,255,255,0.06);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.05em;
+    user-select: none;
+    animation: fadeIn 1.5s 0.5s both;
+  }
+  .hero-tag-stack {
+    position: absolute;
+    bottom: 3rem;
+    left: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+  }
+  .tag::before { content: ''; display: block; width: 18px; height: 1px; background: var(--rust); }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 3rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+  .hero-scroll-hint::before {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 28px;
+    background: var(--muted);
+    animation: heightPulse 2s ease-in-out infinite;
+  }
+  @keyframes heightPulse {
+    0%, 100% { height: 28px; opacity: 0.4; }
+    50% { height: 42px; opacity: 1; }
+  }
+
+  /* ABOUT */
+  #about {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-label {
+    padding: 3.5rem 3rem;
+    border-right: 1px solid var(--line);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .section-num {
+    font-size: 0.6rem;
+    color: var(--rust);
+    letter-spacing: 0.1em;
+    margin-top: 0.15rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .about-body {
+    padding: 3.5rem 4rem 3.5rem 3rem;
+  }
+  .about-body h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .about-body h2 em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rust);
+  }
+  .about-body p {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--slate);
+    margin-bottom: 1rem;
+    max-width: 580px;
+  }
+  .stat-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .stat { display: flex; flex-direction: column; gap: 0.3rem; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .stat-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* SKILLS */
+  #skills {
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+  }
+  .skills-body {
+    padding: 3.5rem 4rem 3.5rem 3rem;
+  }
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .skill-item {
+    padding: 1.6rem 1.2rem;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+  .skill-item:hover { background: rgba(201,76,30,0.04); }
+  .skill-item:nth-child(even) { border-right: none; }
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+  .skill-bar {
+    height: 2px;
+    background: var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: var(--rust);
+    width: 0;
+    transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .skill-pct {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+
+  .soft-skills {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .pill {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--line);
+    color: var(--slate);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .pill:hover { border-color: var(--rust); color: var(--rust); }
+
+  /* EXPERIENCE */
+  #experience {
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+  }
+  .experience-body {
+    padding: 3.5rem 4rem 3.5rem 3rem;
+  }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-date {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    line-height: 1.6;
+    padding-top: 0.2rem;
+  }
+  
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }
+  .exp-org {
+    font-size: 0.7rem;
+    color: var(--rust);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.8rem;
+  }
+  .exp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .exp-list li {
+    font-size: 0.75rem;
+    line-height: 1.7;
+    color: var(--slate);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rust);
+    font-size: 0.6rem;
+  }
+
+  /* EDUCATION */
+  #education {
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+  }
+  .education-body {
+    padding: 3.5rem 4rem 3.5rem 3rem;
+  }
+  .edu-item {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 2rem;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-year {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    padding-top: 0.2rem;
+  }
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 0.15rem;
+  }
+  .edu-field {
+    font-size: 0.72rem;
+    color: var(--rust);
+    margin-bottom: 0.2rem;
+  }
+  .edu-inst {
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .edu-badge {
+    display: inline-block;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--rust);
+    color: var(--rust);
+    margin-top: 0.5rem;
+  }
+
+  /* CONTACT */
+  #contact {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+  }
+  .contact-body {
+    padding: 4rem 4rem 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .contact-big {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+  .contact-big em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rust);
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .contact-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    transition: padding-left 0.2s;
+  }
+  .contact-link:hover { padding-left: 0.5rem; }
+  .contact-link:hover .clink-arrow { color: var(--rust); }
+  .clink-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .clink-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .clink-arrow {
+    font-size: 1.1rem;
+    transition: color 0.2s;
+  }
+  .contact-footer-right {
+    border-left: 1px solid var(--line);
+    padding: 4rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .footer-copy {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .footer-bottom {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .footer-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 3.5rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: rgba(13,13,13,0.07);
+    user-select: none;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    #hero, #about, #skills, #experience, #education, #contact {
+      grid-template-columns: 1fr;
+    }
+    nav { padding: 1.2rem 1.5rem; }
+    .hero-left { padding: 7rem 1.5rem 3rem; border-right: none; }
+    .hero-right { height: 50vw; min-height: 260px; }
+    .hero-tag-stack { bottom: 1.5rem; left: 1.5rem; }
+    .section-label { border-right: none; border-bottom: 1px solid var(--line); padding: 2rem 1.5rem; }
+    .about-body, .skills-body, .experience-body, .education-body, .contact-body { padding: 2rem 1.5rem; }
+    .contact-footer-right { border-left: none; border-top: 1px solid var(--line); padding: 2rem 1.5rem; }
+    .hero-scroll-hint { left: 1.5rem; }
+    .exp-item, .edu-item { grid-template-columns: 70px 1fr; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Eugene I.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Developer &amp; Team Leader — Lagos · Canada</div>
+    <h1 class="hero-name">
+      Eugene<br><em>Imafidon</em>
+    </h1>
+    <p class="hero-desc">
+      Computer Science student at specializing in Mobile Computing. Builder, problem-solver, and natural leader with a background bridging technology and human-centred thinking.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="https://www.linkedin.com/in/eugene-imafidon-b794b91a3/" target="_blank" class="btn-ghost">LinkedIn</a>
+    </div>
+    <div class="hero-scroll-hint">Scroll</div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-graphic">
+      <div class="hero-circle-container">
+        <div class="orbit"><div class="orbit-dot"></div></div>
+        <div class="orbit"><div class="orbit-dot"></div></div>
+        <div class="orbit"><div class="orbit-dot"></div></div>
+      </div>
+    </div>
+    <div class="hero-initials">EI</div>
+    <div class="hero-tag-stack">
+      <div class="tag">Python · C++ · HTML/CSS</div>
+      <div class="tag">Leadership · Strategy</div>
+      <div class="tag">Mobile Computing</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">
+    <span class="section-num">01</span>
+    <span class="section-title">About</span>
+  </div>
+  <div class="about-body reveal">
+    <h2>Building things<br>that <em>matter</em></h2>
+    <p>
+      I'm a Computer Science student at Sheridan College with a deep interest in mobile computing and software development. My path has taken me through software engineering at Carleton University, business at Sheridan, and now into the technical depth of CS — each chapter sharpening a different edge.
+    </p>
+    <p>
+      Beyond code, I'm an organizer and motivator — someone who's led teams to first-place honors and thrives in the intersection of technology, communication, and creative thinking.
+    </p>
+    <div class="stat-row">
+      <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Languages &amp; Stacks</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Universities</span></div>
+      <div class="stat"><span class="stat-num">2</span><span class="stat-label">Countries</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">
+    <span class="section-num">02</span>
+    <span class="section-title">Skills</span>
+  </div>
+  <div class="skills-body reveal">
+    <div class="skill-grid">
+      <div class="skill-item">
+        <div class="skill-name">Python</div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="100%"></div></div>
+        <div class="skill-pct">Expert — 5/5</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">C++</div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="100%"></div></div>
+        <div class="skill-pct">Expert — 5/5</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">HTML / CSS</div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="100%"></div></div>
+        <div class="skill-pct">Expert — 5/5</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">SQL</div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
+        <div class="skill-pct">Advanced — 4/5</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">C#</div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="60%"></div></div>
+        <div class="skill-pct">Proficient — 3/5</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Mobile Dev</div>
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
+        <div class="skill-pct">Advanced — In Progress</div>
+      </div>
+    </div>
+
+    <div class="soft-skills">
+      <span class="pill">Team Leadership</span>
+      <span class="pill">Adaptive Learner</span>
+      <span class="pill">Detail-Oriented</span>
+      <span class="pill">Self-Motivated</span>
+      <span class="pill">Highly Observant</span>
+      <span class="pill">English — Native</span>
+      <span class="pill">Creative Thinking</span>
+      <span class="pill">Decision Making</span>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">
+    <span class="section-num">03</span>
+    <span class="section-title">Experience</span>
+  </div>
+  <div class="experience-body reveal">
+    <div class="exp-item">
+      <div class="exp-date">May 2019<br>— Sep 2019</div>
+      <div class="exp-content">
+        <div class="exp-role">Team Leader</div>
+        <div class="exp-org">Sheridan College — Mississauga, Canada</div>
+        <ul class="exp-list">
+          <li>Organized online projects to maximize team efficiency and output quality.</li>
+          <li>Led a business team of 3 to first-place honors in a competitive program project.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">Jul 2018<br>— Aug 2018</div>
+      <div class="exp-content">
+        <div class="exp-role">Team Leader</div>
+        <div class="exp-org">The Junction BIA — Toronto, Canada</div>
+        <ul class="exp-list">
+          <li>Coordinated daily tasks with team members to drive consistent productivity.</li>
+          <li>Organized five team members for maximum efficiency in daily operations and product sales.</li>
+          <li>Assessed, motivated, and empowered staff to build customer satisfaction and loyalty, contributing to retention and growth.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">
+    <span class="section-num">04</span>
+    <span class="section-title">Education</span>
+  </div>
+  <div class="education-body reveal">
+    <div class="edu-item">
+      <div class="edu-year">Expected<br>May 2027</div>
+      <div>
+        <div class="edu-degree">Bachelor of Science</div>
+        <div class="edu-field">Computer Science — Mobile Computing</div>
+        <div class="edu-inst">Sheridan College, Oakville — Canada</div>
+        <div class="edu-badge">In Progress</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2020</div>
+      <div>
+        <div class="edu-degree">BBA</div>
+        <div class="edu-field">Business Administration</div>
+        <div class="edu-inst">Sheridan College, Mississauga — Canada</div>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-year">2017</div>
+      <div>
+        <div class="edu-degree">Bachelor of Engineering</div>
+        <div class="edu-field">Software Engineering</div>
+        <div class="edu-inst">Carleton University, Ottawa — Canada</div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label" style="flex-direction:column; justify-content:space-between; padding-bottom:4rem;">
+    <div style="display:flex;gap:1rem;align-items:flex-start;">
+      <span class="section-num">05</span>
+      <span class="section-title">Contact</span>
+    </div>
+    <div class="footer-name">EI</div>
+  </div>
+  <div class="contact-footer-right reveal">
+    <div class="contact-big">
+      Let's build<br>something <em>great</em>
+    </div>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/eugene-imafidon-b794b91a3/" target="_blank" class="contact-link">
+        <div><div class="clink-label">LinkedIn</div><div class="clink-val">eugene-imafidon</div></div>
+        <span class="clink-arrow">↗</span>
+      </a>
+      <a href="mailto:eugenimafidon@email.com" class="contact-link">
+        <div><div class="clink-label">Email</div><div class="clink-val">Send a message</div></div>
+        <span class="clink-arrow">→</span>
+      </a>
+      <a href="https://sheridan.ca" target="_blank" class="contact-link">
+        <div><div class="clink-label">Currently studying</div><div class="clink-val">Sheridan College, Canada</div></div>
+        <span class="clink-arrow">↗</span>
+      </a>
+    </div>
+    <div style="margin-top:3rem;">
+      <div class="footer-copy">© 2025 Eugene Imafidon — Built with intent</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '18px'; cursor.style.height = '18px';
+      ring.style.width = '52px'; ring.style.height = '52px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '10px'; cursor.style.height = '10px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Animate skill bars when visible
+        e.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Also trigger skill bars if skills section loads visible
+  document.querySelectorAll('.skill-bar-fill').forEach(bar => {
+    const section = bar.closest('.reveal');
+    if (!section) bar.style.width = bar.dataset.width;
+  });
+</script>
+</body>
+</html>

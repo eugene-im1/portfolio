@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eugene Imafidon — AI, CS & Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F2EDE4;
+    --ink: #0D0D0D;
+    --rust: #C94C1E;
+    --slate: #4A5568;
+    --muted: #9B9B8E;
+    --line: rgba(13,13,13,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font-family: 'DM Mono', monospace; overflow-x: hidden; cursor: none; }
+
+  /* CUSTOM CURSOR */
+  .cursor { position: fixed; width: 10px; height: 10px; background: var(--rust); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%); transition: transform 0.1s ease; mix-blend-mode: multiply; }
+  .cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid var(--ink); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); transition: transform 0.18s ease; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem 3rem; background: rgba(242, 237, 228, 0.8); backdrop-filter: blur(10px); }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; opacity: 0.55; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; }
+
+  /* SECTIONS */
+  section { display: grid; grid-template-columns: 1fr 1.6fr; border-bottom: 1px solid var(--line); min-height: 40vh; }
+  .section-label { padding: 3.5rem 3rem; border-right: 1px solid var(--line); display: flex; align-items: flex-start; gap: 1rem; }
+  .section-num { font-size: 0.6rem; color: var(--rust); font-weight: 700; }
+  .section-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .body-content { padding: 3.5rem 4rem 3.5rem 3rem; }
+
+  /* HERO */
+  #hero { height: 100vh; grid-template-columns: 1fr 1fr; }
+  .hero-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(3rem, 7vw, 6rem); line-height: 0.9; color: var(--ink); margin-top: 2rem; }
+  .hero-name em { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 400; color: var(--rust); }
+  .hero-desc { margin-top: 2rem; font-size: 0.85rem; line-height: 1.8; color: var(--slate); max-width: 450px; }
+  
+  /* GRID BOXES */
+  .grid-container { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+  .card { border: 1px solid var(--line); padding: 1.5rem; transition: all 0.3s ease; text-decoration: none; color: inherit; display: block; }
+  .card:hover { border-color: var(--rust); background: rgba(201,76,30,0.02); }
+  .card-tag { font-size: 0.55rem; color: var(--rust); text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+  .card-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+  .card-desc { font-size: 0.75rem; color: var(--slate); line-height: 1.5; }
+
+  /* SKILL BARS */
+  .skill-item { margin-bottom: 1.5rem; }
+  .skill-info { display: flex; justify-content: space-between; font-size: 0.7rem; margin-bottom: 0.4rem; text-transform: uppercase; }
+  .skill-bar { height: 2px; background: var(--line); position: relative; }
+  .skill-fill { height: 100%; background: var(--rust); width: 0; transition: width 1.5s ease-out; }
+
+  /* PILLS */
+  .pill-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .pill { font-size: 0.6rem; padding: 0.4rem 0.8rem; border: 1px solid var(--line); color: var(--slate); text-transform: uppercase; }
+  .pill.highlight { border-color: var(--rust); color: var(--rust); }
+
+  /* ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    section, #hero { grid-template-columns: 1fr; }
+    .section-label { border-right: none; border-bottom: 1px solid var(--line); }
+    .grid-container { grid-template-columns: 1fr; }
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="#" class="nav-logo">Eugene I.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#journal">Journal</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero" style="border-bottom: none;">
+  <div class="body-content" style="display:flex; flex-direction:column; justify-content:center; border-right: 1px solid var(--line);">
+    <div class="section-num" style="margin-bottom: 1rem;">Based in Lagos, Nigeria</div>
+    <h1 class="hero-name">AI & <em>Machine</em> Learning</h1>
+    <p class="hero-desc">
+      Computer Science student specializing in Deep Learning and Mobile Computing. Bridging the gap between <strong>Carleton University's</strong> engineering rigor and the future of human-centric AI.
+    </p>
+    <div class="pill-group" style="margin-top:2rem;">
+      <a href="#work" class="pill highlight">View Projects</a>
+      <a href="#contact" class="pill">Get in Touch</a>
+    </div>
+  </div>
+  <div style="background: var(--ink); display: flex; align-items: center; justify-content: center; color: white; position: relative; overflow: hidden;">
+    <div style="font-family: 'Syne'; font-size: 15vw; opacity: 0.05; font-weight: 800;">LAGOS</div>
+    <div style="position: absolute; text-align: center;">
+        <p style="font-size: 0.7rem; letter-spacing: 0.3em; color: var(--rust);">CURRENTLY BUILDING</p>
+        <p style="font-family: 'Playfair Display'; font-style: italic; font-size: 1.2rem;">Neural Networks & Mobile Apps</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">
+    <span class="section-num">01</span>
+    <span class="section-title">Identity</span>
+  </div>
+  <div class="body-content reveal">
+    <h2 style="font-family: 'Syne'; font-size: 2rem; margin-bottom: 1.5rem;">The Intersection of <br><em>Neuroscience & Tech</em></h2>
+    <p style="line-height: 1.8; color: var(--slate); margin-bottom: 1.5rem;">
+      My fascination with Artificial Intelligence is deeply rooted in <strong>Neuroscience</strong>—the study of biological intelligence as a blueprint for synthetic systems. This curiosity drives my exploration into Deep Learning and Neural Networks.
+    </p>
+    <p style="line-height: 1.8; color: var(--slate); margin-bottom: 1.5rem;">
+      When I'm not coding, I'm immersed in <strong>Cinema</strong> (a member of various film discussion clubs from 2015–2022), writing, or drawing. I believe that technical mastery is hollow without the perspective gained from the arts and sciences.
+    </p>
+    <div class="pill-group">
+      <span class="pill">Science</span>
+      <span class="pill">Cinema Writing</span>
+      <span class="pill">Analog Drawing</span>
+      <span class="pill">Film Theory</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">
+    <span class="section-num">02</span>
+    <span class="section-title">Expertise</span>
+  </div>
+  <div class="body-content reveal">
+    <div class="skill-item">
+      <div class="skill-info"><span>AI / Deep Learning</span><span>90%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-info"><span>JavaScript / React Native</span><span>95%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width: 95%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-info"><span>Python (PyTorch/TensorFlow)</span><span>92%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width: 92%;"></div></div>
+    </div>
+    <div class="skill-item">
+      <div class="skill-info"><span>Cybersecurity (Cisco)</span><span>85%</span></div>
+      <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+    </div>
+
+    <div class="grid-container" style="margin-top: 3rem;">
+        <div class="card">
+            <span class="card-tag">Certification</span>
+            <div class="card-title">Cisco CyberOps</div>
+            <p class="card-desc">Information systems security and threat management (2018–2021).</p>
+        </div>
+        <div class="card">
+            <span class="card-tag">Focus</span>
+            <div class="card-title">Mobile Computing</div>
+            <p class="card-desc">Building intelligent, performant mobile experiences.</p>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-label">
+    <span class="section-num">03</span>
+    <span class="section-title">Experience</span>
+  </div>
+  <div class="body-content reveal">
+    <div style="border-bottom: 1px solid var(--line); padding-bottom: 2rem; margin-bottom: 2rem;">
+        <h3 style="font-family: 'Syne'; margin-bottom: 0.5rem;">National Gallery of Canada</h3>
+        <p style="color: var(--rust); font-size: 0.7rem; margin-bottom: 1rem;">DESIGN PROJECTS — OTTAWA, CANADA</p>
+        <p style="font-size: 0.85rem; line-height: 1.6; color: var(--slate);">Managed and executed design-focused projects, ensuring visual consistency and engagement for one of Canada's premier art institutions.</p>
+    </div>
+
+    <div style="margin-bottom: 2rem;">
+        <h3 style="font-family: 'Syne'; margin-bottom: 0.5rem;">Current Tech Projects</h3>
+        <div class="grid-container">
+            <a href="#" class="card">
+                <span class="card-tag">Live App</span>
+                <div class="card-title">Project NeuroNode</div>
+                <p class="card-desc">An AI-driven interface exploring neural-link visualization. ↗</p>
+            </a>
+            <a href="#" class="card">
+                <span class="card-tag">In Dev</span>
+                <div class="card-title">Lagos Tech Maps</div>
+                <p class="card-desc">Mapping the local ecosystem through React Native. ↗</p>
+            </a>
+        </div>
+    </div>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="section-label">
+    <span class="section-num">04</span>
+    <span class="section-title">Writing & Research</span>
+  </div>
+  <div class="body-content reveal">
+    <p style="margin-bottom: 2rem; color: var(--slate);">A collection of my thoughts on cinema, neuroscience research, and tech tutorials.</p>
+    <div class="grid-container">
+        <a href="https://medium.com" target="_blank" class="card">
+            <div class="card-title">Medium Publication ↗</div>
+            <p class="card-desc">Essays on film theory and the philosophy of AI.</p>
+        </a>
+        <a href="https://notion.so" target="_blank" class="card">
+            <div class="card-title">Research OS (Notion) ↗</div>
+            <p class="card-desc">Public database of my computer science and neuroscience notes.</p>
+        </a>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="section-label">
+    <span class="section-num">05</span>
+    <span class="section-title">Education</span>
+  </div>
+  <div class="body-content reveal">
+    <div style="margin-bottom: 2.5rem;">
+        <h3 style="font-family: 'Syne'; font-size: 1.2rem;">Carleton University</h3>
+        <p style="color: var(--rust); font-size: 0.7rem;">SOFTWARE ENGINEERING — OTTAWA, CANADA</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: var(--slate);">The foundation of my engineering principles and technical development.</p>
+    </div>
+    <div>
+        <h3 style="font-family: 'Syne'; font-size: 1.2rem;">Sheridan College</h3>
+        <p style="color: var(--rust); font-size: 0.7rem;">COMPUTER SCIENCE: MOBILE COMPUTING</p>
+        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: var(--slate);">Specialized focus on advanced mobile architecture and machine learning implementation.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background: var(--ink); color: white;">
+    <div class="section-label" style="border-right: 1px solid rgba(255,255,255,0.1);">
+      <span class="section-num">06</span>
+      <span class="section-title" style="color: rgba(255,255,255,0.4);">Contact</span>
+    </div>
+    <div class="body-content">
+      <h2 style="font-family: 'Syne'; font-size: 3rem; margin-bottom: 2rem;">Let's talk <em>Intelligence.</em></h2>
+      <div style="display: grid; gap: 1rem;">
+          <a href="mailto:eugenimafidon@email.com" style="color: white; text-decoration: none; font-size: 1.2rem; border-bottom: 1px solid var(--rust); padding-bottom: 0.5rem; width: fit-content;">eugenimafidon@email.com</a>
+          <a href="https://linkedin.com" style="color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.8rem;">LINKEDIN ↗</a>
+      </div>
+      <p style="margin-top: 4rem; font-size: 0.6rem; color: rgba(255,255,255,0.3);">© 2026 EUGENE IMAFIDON. BUILT FOR THE FUTURE.</p>
+    </div>
+</section>
+
+<script>
+  // Cursor Logic
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  // Intersection Observer for Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
